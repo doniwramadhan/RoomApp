@@ -1,0 +1,44 @@
+@model RoomApp.Models.BookingDetailsViewModel
+
+@{
+    ViewData["Title"] = "Booking Details";
+}
+
+<h2>Room: @Model.RoomName</h2>
+
+@if (!Model.Bookings.Any())
+{
+    <p>No bookings for this room.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Employee ID</th>
+                <th>Name</th>
+                <th>Booking Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var booking in Model.Bookings)
+            {
+                <tr>
+                    <td>@booking.EmployeeId</td>
+                    <td>@booking.EmployeeName</td>
+                    <td>@booking.BookingDate.ToString("dd/MM/yyyy")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<div class="mt-3">
+    @if (Model.Availability == 1) // Kalau available
+    {
+        <a asp-action="Create" asp-controller="Booking" asp-route-roomId="@Model.RoomId" class="btn btn-success me-2">
+            Book Room
+        </a>
+    }
+    <a asp-action="Index" asp-controller="Room" class="btn btn-secondary">Back</a>
+</div>

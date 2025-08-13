@@ -1,0 +1,45 @@
+@{
+    ViewData["Title"] = "Room";
+}
+
+<h2>Room</h2>
+
+<br>
+<div class="row">
+    <div class="col-md-12">
+        <a asp-action="Create" asp-controller="Booking" class="btn btn-success">Book Room</a>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <table class="table">
+            <thead>
+                <tr>
+                    <td>Room Name</td>
+                    <td>Capacity</td>
+                    <td>Facility</td>
+                    <td>Status</td>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach(var item in Model){
+                    <tr>
+                        <td>
+                            <a asp-action="Details" 
+                            asp-controller="Booking" 
+                            asp-route-roomId="@item.Id" 
+                            class="room-link">
+                                @item.RoomName
+                            </a>
+                        </td>
+                        <td>@item.Capacity</td>
+                        <td>@item.Facility</td>
+                        <td class="@(item.Availability == 1 ? "status-available" : "status-booked")">
+                            @(item.Availability == 1 ? "Available" : "Booked")
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
